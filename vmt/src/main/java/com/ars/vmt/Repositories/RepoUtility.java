@@ -3,7 +3,7 @@
  *
  */
 
-package com.ars.vmt.repositories;
+package com.ars.vmt.Repositories;
 
 
 public class RepoUtility {

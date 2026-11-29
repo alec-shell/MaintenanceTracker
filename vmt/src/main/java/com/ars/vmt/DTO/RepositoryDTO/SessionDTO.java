@@ -2,7 +2,7 @@
  * 11/27/2026 Class created.
  */
 
-package com.ars.vmt.DTO;
+package com.ars.vmt.DTO.RepositoryDTO;
 
 import java.time.Instant;
 

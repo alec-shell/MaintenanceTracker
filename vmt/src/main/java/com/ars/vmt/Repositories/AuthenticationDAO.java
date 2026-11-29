@@ -2,9 +2,9 @@
  * 11/23/2026   Class created.
  */
 
-package com.ars.vmt.repositories;
+package com.ars.vmt.Repositories;
 
-import com.ars.vmt.DTO.AuthenticationDTO;
+import com.ars.vmt.DTO.RepositoryDTO.AuthenticationDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
