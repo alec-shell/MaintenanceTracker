@@ -55,7 +55,7 @@ public class RepairDAO {
             prepStmt.setLong(1, repDto.getVehId());
             prepStmt.setInt(2, repDto.getMileage());
             prepStmt.setString(3, repDto.getEventTitle());
-            prepStmt.setDate(4, Date.valueOf(repDto.getDate()));
+            prepStmt.setDate(4, repDto.getDate());
             prepStmt.setString(5, repDto.getLocation());
             prepStmt.setBigDecimal(6, repDto.getCost());
             prepStmt.setString(7, repDto.getNotes());
@@ -223,7 +223,7 @@ public class RepairDAO {
         repairDTO.setVehId(rs.getLong(VEH_ID));
         repairDTO.setMileage(rs.getInt(MILEAGE));
         repairDTO.setEventTitle(rs.getString(TITLE));
-        repairDTO.setDate(rs.getString(DATE));
+        repairDTO.setDate(rs.getDate(DATE));
         repairDTO.setLocation(rs.getString(LOCATION));
         repairDTO.setCost(rs.getBigDecimal(COST));
         repairDTO.setNotes(rs.getString(NOTES));

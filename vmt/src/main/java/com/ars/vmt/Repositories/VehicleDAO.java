@@ -52,17 +52,14 @@ public class VehicleDAO {
         try (Connection conn = dataSource.getConnection();
              PreparedStatement prepStmt = conn.prepareStatement(sqlQuery, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
-            Date purchDate = vehDTO.getPurchaseDate() != null ? Date.valueOf(vehDTO.getPurchaseDate()) : null;
-            Date soldDate = vehDTO.getSoldDate() != null? Date.valueOf(vehDTO.getSoldDate()) : null;
-
             prepStmt.setLong(1, vehDTO.getUserId());
             prepStmt.setInt(2, vehDTO.getYear());
             prepStmt.setString(3, vehDTO.getVin());
             prepStmt.setString(4, vehDTO.getMake());
             prepStmt.setString(5, vehDTO.getModel());
             prepStmt.setString(6, vehDTO.getColor());
-            prepStmt.setDate(7, purchDate);
-            prepStmt.setDate(8, soldDate);
+            prepStmt.setDate(7, vehDTO.getPurchaseDate());
+            prepStmt.setDate(8, vehDTO.getSoldDate());
 
             prepStmt.executeUpdate();
 
@@ -183,8 +180,8 @@ public class VehicleDAO {
         vehDTO.setMake(rs.getString(MAKE));
         vehDTO.setModel(rs.getString(MODEL));
         vehDTO.setColor(rs.getString(COLOR));
-        vehDTO.setPurchaseDate(rs.getString(PURCH_DT));
-        vehDTO.setSoldDate(rs.getString(SOLD_DT));
+        vehDTO.setPurchaseDate(rs.getDate(PURCH_DT));
+        vehDTO.setSoldDate(rs.getDate(SOLD_DT));
 
         return vehDTO;
     }

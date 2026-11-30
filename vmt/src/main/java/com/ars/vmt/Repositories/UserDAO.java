@@ -53,7 +53,7 @@ public class UserDAO {
             prepStmt.setString(2, user.getLastName());
             prepStmt.setString(3, user.getEmail());
             prepStmt.setString(4, password);
-            prepStmt.setDate(5, Date.valueOf(user.getJoinDt()));
+            prepStmt.setDate(5, user.getJoinDt());
 
             prepStmt.executeUpdate();
 
@@ -94,7 +94,7 @@ public class UserDAO {
                     userDTO.setFirstName(rs.getString(FIRST_NM));
                     userDTO.setLastName(rs.getString(LAST_NM));
                     userDTO.setEmail(rs.getString(EMAIL));
-                    userDTO.setJoinDt(rs.getString(JOIN_DT));
+                    userDTO.setJoinDt(rs.getDate(JOIN_DT));
 
                     return userDTO;
                 } else {

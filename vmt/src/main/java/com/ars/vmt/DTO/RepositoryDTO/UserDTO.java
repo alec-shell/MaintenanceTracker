@@ -4,14 +4,16 @@
 
 package com.ars.vmt.DTO.RepositoryDTO;
 
+import java.sql.Date;
+
 public class UserDTO {
     private long userId;
     private String firstName;
     private String lastName;
     private String email;
-    private String joinDt;
+    private Date joinDt;
 
-    public UserDTO(long userId, String firstName, String lastName, String email, String joinDt) {
+    public UserDTO(long userId, String firstName, String lastName, String email, Date joinDt) {
         this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -43,7 +45,7 @@ public class UserDTO {
         this.email = email;
     }
 
-    public void setJoinDt(String joinDt) {
+    public void setJoinDt(Date joinDt) {
         this.joinDt = joinDt;
     }
 
@@ -63,7 +65,7 @@ public class UserDTO {
         return email;
     }
 
-    public String getJoinDt() {
+    public Date getJoinDt() {
         return joinDt;
     }
 

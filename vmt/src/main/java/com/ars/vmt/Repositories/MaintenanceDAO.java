@@ -53,7 +53,7 @@ public class MaintenanceDAO {
              PreparedStatement prepStmt = conn.prepareStatement(sqlQuery, Statement.RETURN_GENERATED_KEYS)) {
             prepStmt.setLong(1, maintDto.getVehId());
             prepStmt.setInt(2, maintDto.getMileage());
-            prepStmt.setDate(3, Date.valueOf(maintDto.getDate()));
+            prepStmt.setDate(3, maintDto.getDate());
             prepStmt.setString(4, maintDto.getLocation());
             prepStmt.setString(5, maintDto.getType());
             prepStmt.setBigDecimal(6, maintDto.getCost());
@@ -223,7 +223,7 @@ public class MaintenanceDAO {
         maintDTO.setMaintId(rs.getLong(MAINT_ID));
         maintDTO.setVehId(rs.getLong(VEH_ID));
         maintDTO.setMileage(rs.getInt(MILEAGE));
-        maintDTO.setDate(rs.getString(MAINT_DATE));
+        maintDTO.setDate(rs.getDate(MAINT_DATE));
         maintDTO.setLocation(rs.getString(LOCATION));
         maintDTO.setType(rs.getString(TYPE));
         maintDTO.setCost(rs.getBigDecimal(COST));

@@ -4,6 +4,8 @@
 
 package com.ars.vmt.DTO.RepositoryDTO;
 
+import java.sql.Date;
+
 public class VehicleDTO {
     private long vehId;
     private long userId;
@@ -12,11 +14,11 @@ public class VehicleDTO {
     private String make;
     private String model;
     private String color;
-    private String purchaseDate;
-    private String soldDate;
+    private Date purchaseDate;
+    private Date soldDate;
 
     public VehicleDTO(long vehId, long userId, int year, String vin, String make, String model,
-                      String color, String purchaseDate, String soldDate) {
+                      String color, Date purchaseDate, Date soldDate) {
         this.vehId = vehId;
         this.userId = userId;
         this.year = year;
@@ -68,11 +70,11 @@ public class VehicleDTO {
         this.color = color;
     }
 
-    public void setPurchaseDate(String purchaseDate) {
+    public void setPurchaseDate(Date purchaseDate) {
         this.purchaseDate = purchaseDate;
     }
 
-    public void setSoldDate(String soldDate) {
+    public void setSoldDate(Date soldDate) {
         this.soldDate = soldDate;
     }
 
@@ -104,11 +106,11 @@ public class VehicleDTO {
         return color;
     }
 
-    public String getPurchaseDate() {
+    public Date getPurchaseDate() {
         return purchaseDate;
     }
 
-    public String getSoldDate() {
+    public Date getSoldDate() {
         return soldDate;
     }
 

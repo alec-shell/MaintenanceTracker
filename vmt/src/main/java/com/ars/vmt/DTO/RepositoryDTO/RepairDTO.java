@@ -5,18 +5,19 @@
 package com.ars.vmt.DTO.RepositoryDTO;
 
 import java.math.BigDecimal;
+import java.sql.Date;
 
 public class RepairDTO {
     private long repairId;
     private long vehId;
     private int mileage;
     private String eventTitle;
-    private String date;
+    private Date date;
     private String location;
     private BigDecimal cost;
     private String notes;
 
-    public RepairDTO(long repairId, long vehId, int mileage,  String eventTitle, String date,
+    public RepairDTO(long repairId, long vehId, int mileage,  String eventTitle, Date date,
                      String location, BigDecimal cost, String notes) {
         this.repairId = repairId;
         this.vehId = vehId;
@@ -55,7 +56,7 @@ public class RepairDTO {
         this.eventTitle = eventTitle;
     }
 
-    public void setDate(String date) {
+    public void setDate(Date date) {
         this.date = date;
     }
 
@@ -87,7 +88,7 @@ public class RepairDTO {
         return eventTitle;
     }
 
-    public String getDate() {
+    public Date getDate() {
         return date;
     }
 
