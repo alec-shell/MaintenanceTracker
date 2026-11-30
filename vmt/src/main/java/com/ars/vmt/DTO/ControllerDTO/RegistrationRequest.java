@@ -10,7 +10,7 @@ public class RegistrationRequest {
 
     @NotBlank(message = "Email is required")
     @Email(message = "Invalid email format")
-    String email;
+    private String email;
 
     @NotBlank(message = "Password is required")
     @Size(min = 8, max = 64, message = "Password must be 8 to 64 characters in length")
@@ -18,13 +18,13 @@ public class RegistrationRequest {
             regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).*$",
             message = "Password must contain at least one digit, lowercase, uppercase, and special character"
     )
-    String password;
+    private String password;
 
     @NotBlank(message = "First name is required")
-    String firstNm;
+    private String firstNm;
 
     @NotBlank(message = "Last name is required")
-    String lastNm;
+    private String lastNm;
 
     public String getEmail() {
         return email;
@@ -40,6 +40,22 @@ public class RegistrationRequest {
 
     public String getLastNm() {
         return lastNm;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setFirstNm(String firstNm) {
+        this.firstNm = firstNm;
+    }
+
+    public void setLastNm(String lastNm) {
+        this.lastNm = lastNm;
     }
 
 }

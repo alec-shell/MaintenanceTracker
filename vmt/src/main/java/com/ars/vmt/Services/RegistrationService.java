@@ -61,13 +61,15 @@ public class RegistrationService {
                 return registrationServiceResult;
             }
             // member successfully created
+            registrationServiceResult.setAccountCreated(true);
+
+            Instant sessionInit = Instant.now();
+
             SessionDTO sessionDTO = new SessionDTO(SecurityUtility.generateSessionId(), userId,
-                    Instant.now(), Instant.now(), Instant.now());
+                    sessionInit, sessionInit, sessionInit.plus(CookieService.COOKIE_DURATION));
 
             // insert session
             int rows = sessionDAO.insertSession(sessionDTO);
-
-            registrationServiceResult.setAffectedRows(rows);
 
             // account creation successful, but session creation failed
             if (rows < 1) {
@@ -81,9 +83,10 @@ public class RegistrationService {
         } catch (SQLException e) {
             logger.error("registerNewUser SQLException for {}",  registrationRequest.getEmail(), e);
             registrationServiceResult.setMessage("An unexpected error occurred.  Please try again.");
-            registrationServiceResult.setAffectedRows(-1);
+
             return  registrationServiceResult;
         }
+
         return registrationServiceResult;
     }
 

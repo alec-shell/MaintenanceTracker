@@ -9,18 +9,18 @@ public class RegistrationServiceResult {
 
     private String sessionId;
     private String message;
-    private int affectedRows;
+    private boolean accountCreated;
 
-    public RegistrationServiceResult(String sessionId, String message, int affectedRows) {
+    public RegistrationServiceResult(String sessionId, String message, boolean accountCreated) {
         this.sessionId = sessionId;
         this.message = message;
-        this.affectedRows = affectedRows;
+        this.accountCreated = accountCreated;
     }
 
     public RegistrationServiceResult() {
         this.sessionId = null;
         this.message = null;
-        this.affectedRows = 0;
+        this.accountCreated = false;
     }
 
     public String getSessionId() {
@@ -31,8 +31,8 @@ public class RegistrationServiceResult {
         return message;
     }
 
-    public int getAffectedRows() {
-        return affectedRows;
+    public boolean getAccountCreated() {
+        return accountCreated;
     }
 
     public void setSessionId(String sessionId) {
@@ -43,8 +43,8 @@ public class RegistrationServiceResult {
         this.message = message;
     }
 
-    public void setAffectedRows(int affectedRows) {
-        this.affectedRows = affectedRows;
+    public void setAccountCreated(boolean accountCreated) {
+        this.accountCreated = accountCreated;
     }
 
 }
