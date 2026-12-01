@@ -16,7 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/create-account")
+@RequestMapping(MappingConfig.REGISTER_URL)
 @CrossOrigin(origins = "http://localhost:4200")
 public class RegistrationController {
 

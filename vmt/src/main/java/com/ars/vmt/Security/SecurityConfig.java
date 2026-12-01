@@ -15,8 +15,10 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain springSecurityFilterChain(HttpSecurity http) throws Exception {
-        //TODO filter session cookies
-        return null;
+    public SecurityFilterChain springSecurityFilterChain(HttpSecurity http, CookieFilter cookieFilter) throws Exception {
+        return http
+                .addFilter(cookieFilter)
+                .build();
     }
+
 }

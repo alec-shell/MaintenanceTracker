@@ -9,7 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/cost-analysis")
+@RequestMapping(MappingConfig.ANALYTICS_URL)
 @CrossOrigin(origins = "http://localhost:4200")
 public class AnalyticsController {
+
 }

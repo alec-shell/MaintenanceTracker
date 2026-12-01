@@ -4,7 +4,6 @@
 
 package com.ars.vmt.Services;
 
-import org.apache.logging.log4j.util.Base64Util;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 

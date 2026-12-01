@@ -123,6 +123,29 @@ public class SessionDAO {
     }
 
     /**
+     * Update the SES_LAST_ACT_TS for sesDto.sessionId;
+     * @param sesDto SessionDTO
+     * @return boolean
+     * @throws SQLException
+     */
+    public boolean updateLastActTs(SessionDTO sesDto) throws SQLException {
+        logger.debug("SessionDTO.updateLastActTs");
+
+        String sqlQuery = "UPDATE SES_SESSION SET " + LAST_ACT_TS + " = ? WHERE " + SES_ID + " = ?";
+
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement prepStmt = conn.prepareStatement(sqlQuery)) {
+            prepStmt.setTimestamp(1, Timestamp.from(sesDto.getLastActTs()));
+            prepStmt.setString(2, sesDto.getSessionId());
+
+            return prepStmt.executeUpdate() == 1;
+        } catch (SQLException e) {
+            logger.error("updateLastActTs SQLException for ID {}", sesDto.getSessionId(), e);
+            throw e;
+        }
+    }
+
+    /**
      * Helper method for building SessionDTO objects
      * @param rs : ResultSet
      * @return SessionDTO
