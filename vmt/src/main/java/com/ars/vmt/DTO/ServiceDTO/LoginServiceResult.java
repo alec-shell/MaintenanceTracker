@@ -7,17 +7,21 @@ public class LoginServiceResult {
     private String message;
     private ResponseCookie cookie;
     private boolean loginSuccessful;
+    private boolean hasError;
 
-    public LoginServiceResult(String message, ResponseCookie cookie, boolean loginSuccessful) {
+    public LoginServiceResult(String message, ResponseCookie cookie, boolean loginSuccessful, boolean hasError) {
         this.message = message;
         this.cookie = cookie;
         this.loginSuccessful = loginSuccessful;
+        this.hasError = hasError;
+
     }
 
     public LoginServiceResult() {
         this.message = null;
         this.cookie = null;
         this.loginSuccessful = false;
+        this.hasError = false;
     }
 
     public String getMessage() {
@@ -32,6 +36,10 @@ public class LoginServiceResult {
         return loginSuccessful;
     }
 
+    public boolean getHasError() {
+        return this.hasError;
+    }
+
     public void setMessage(String message) {
         this.message = message;
     }
@@ -42,6 +50,10 @@ public class LoginServiceResult {
 
     public void setLoginSuccessful(boolean loginSuccessful) {
         this.loginSuccessful = loginSuccessful;
+    }
+
+    public void setHasError(boolean hasError) {
+        this.hasError = hasError;
     }
 
 }

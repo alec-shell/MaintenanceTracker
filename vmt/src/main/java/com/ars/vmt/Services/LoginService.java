@@ -20,7 +20,7 @@ public class LoginService {
     private static final Logger logger =  LoggerFactory.getLogger(LoginService.class);
 
     private final CookieService cookieService;
-    private LoginDAO loginDAO;
+    private final LoginDAO loginDAO;
 
 
     public LoginService(CookieService cookieService, LoginDAO loginDAO) {
@@ -42,18 +42,23 @@ public class LoginService {
         try {
             LoginDTO loginDTO = loginDAO.getUserByEmail(loginRequest.getEmail());
 
-            if (loginDTO != null) {
-                if (SecurityUtility.comparePasswords(loginRequest.getPassword(), loginDTO.getPassword())) {
-                    loginServiceResult.setLoginSuccessful(true);
-                    loginServiceResult.setMessage("Login successful. Welcome back!");
-                    loginServiceResult.setCookie(cookieService.buildCookie(SecurityUtility.generateSessionId()));
-                }
+            if (loginDTO != null &&
+                    SecurityUtility.comparePasswords(loginRequest.getPassword(), loginDTO.getPassword())) {
+
+                loginServiceResult.setCookie(cookieService.buildCookie(SecurityUtility.generateSessionId()));
+                loginServiceResult.setMessage("Login successful. Welcome back!");
+                loginServiceResult.setLoginSuccessful(true);
             } else {
-                loginServiceResult.setMessage("Please check your email, or create an account.");
+                loginServiceResult.setMessage("Invalid email or password.");
+                loginServiceResult.setLoginSuccessful(false);
             }
         } catch (SQLException e) {
             logger.error("LoginService.login SQLException", e);
+
             loginServiceResult.setMessage("An unexpected error occurred. Please try again.");
+            loginServiceResult.setLoginSuccessful(false);
+            loginServiceResult.setHasError(true);
+
             return loginServiceResult;
         }
 

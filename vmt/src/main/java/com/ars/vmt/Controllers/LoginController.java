@@ -11,6 +11,8 @@ import com.ars.vmt.Services.LoginService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,15 +30,31 @@ public class LoginController {
 
 
     @PostMapping
-    public ResponseEntity<LoginResponse> login(@Valid @RequestParam LoginRequest loginRequest) {
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
         logger.debug("LoginController.login");
 
         LoginServiceResult loginServiceResult = loginService.login(loginRequest);
 
-        //TODO Handle response per loginServiceResult success value.
+        LoginResponse response = new LoginResponse(loginServiceResult.getMessage(),
+                loginServiceResult.getLoginSuccessful());
 
-        return null;
+        //Internal error
+        if (loginServiceResult.getHasError()) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(response);
+        }
+
+        //Successful login
+        if (loginServiceResult.getLoginSuccessful()) {
+            return ResponseEntity.status(HttpStatus.OK)
+                    .header(HttpHeaders.SET_COOKIE, loginServiceResult.getCookie().toString())
+                    .body(response);
+        }
+
+        //Unsuccessful login
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(response);
+
     }
-
 
 }

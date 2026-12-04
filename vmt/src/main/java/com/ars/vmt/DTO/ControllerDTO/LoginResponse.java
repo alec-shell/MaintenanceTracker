@@ -6,29 +6,28 @@ package com.ars.vmt.DTO.ControllerDTO;
 
 public class LoginResponse {
 
-    private String sessionId;
+    private String message;
     private boolean isValidLogin;
 
-    public LoginResponse(String sessionId, boolean isValidLogin) {
-        this.sessionId = sessionId;
+    public LoginResponse(String message, boolean isValidLogin) {
+        this.message = message;
         this.isValidLogin = isValidLogin;
     }
 
     public LoginResponse() {
-        this.sessionId = null;
         this.isValidLogin = false;
     }
 
-    public String getSessionId() {
-        return sessionId;
+    public String getMessage() {
+        return message;
     }
 
     public  boolean getIsValidLogin() {
         return isValidLogin;
     }
 
-    public void setSessionId(String sessionId) {
-        this.sessionId = sessionId;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
     public void setIsValidLogin(boolean isValidLogin) {
