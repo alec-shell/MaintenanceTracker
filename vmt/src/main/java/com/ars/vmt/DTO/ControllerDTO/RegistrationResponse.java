@@ -3,7 +3,6 @@ package com.ars.vmt.DTO.ControllerDTO;
 public class RegistrationResponse {
 
     private String message;
-
     private boolean accountCreated;
 
     public RegistrationResponse(String message, boolean accountCreated) {

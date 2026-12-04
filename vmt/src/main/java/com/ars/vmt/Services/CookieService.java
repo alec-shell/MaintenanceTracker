@@ -64,7 +64,7 @@ public class CookieService {
             if (sessionDTO == null) {
                 result.setMessage("Please log in.");
             } else {
-                if (isCookieTimedOut(sessionDTO)) {
+                if (isSessionTimedOut(sessionDTO)) {
                     result.setMessage("Your session has expired.");
                 } else {
                     result.setUserId(sessionDTO.getUserId());
@@ -86,7 +86,7 @@ public class CookieService {
      * @param sessionDTO SessionDTO
      * @return boolean
      */
-    private boolean isCookieTimedOut(SessionDTO sessionDTO) {
+    private boolean isSessionTimedOut(SessionDTO sessionDTO) {
         logger.debug("CookieService.isCookieTimedOut");
 
         Instant now = Instant.now();

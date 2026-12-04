@@ -1,3 +1,7 @@
+/**
+ * 11/30/2026 Class created
+ */
+
 package com.ars.vmt.DTO.ServiceDTO;
 
 public class CookieServiceResult {
