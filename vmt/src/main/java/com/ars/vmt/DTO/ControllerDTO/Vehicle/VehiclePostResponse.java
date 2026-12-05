@@ -6,37 +6,36 @@ package com.ars.vmt.DTO.ControllerDTO.Vehicle;
 
 import com.ars.vmt.DTO.RepositoryDTO.VehicleDTO;
 
-import java.util.List;
 
 public class VehiclePostResponse {
 
     private boolean posted;
-    private List<VehicleDTO> vehicleList;
+    private VehicleDTO vehicle;
 
-    public VehiclePostResponse(boolean posted, List<VehicleDTO> vehicleList) {
+    public VehiclePostResponse(boolean posted, VehicleDTO vehicle) {
         this.posted = posted;
-        this.vehicleList = vehicleList;
+        this.vehicle = vehicle;
     }
 
     public VehiclePostResponse() {
         this.posted = false;
-        this.vehicleList = null;
+        this.vehicle = null;
     }
 
     public boolean getPosted() {
         return this.posted;
     }
 
-    public List<VehicleDTO> getVehicleList() {
-        return this.vehicleList;
+    public VehicleDTO getVehicleList() {
+        return this.vehicle;
     }
 
     public void setPosted(boolean posted) {
         this.posted = posted;
     }
 
-    public void setVehicleList(List<VehicleDTO> vehicleList) {
-        this.vehicleList = vehicleList;
+    public void setVehicleList(VehicleDTO vehicle) {
+        this.vehicle = vehicle;
     }
 
 }
