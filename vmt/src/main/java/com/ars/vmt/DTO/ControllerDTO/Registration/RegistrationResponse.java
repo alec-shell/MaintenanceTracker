@@ -1,4 +1,4 @@
-package com.ars.vmt.DTO.ControllerDTO;
+package com.ars.vmt.DTO.ControllerDTO.Registration;
 
 public class RegistrationResponse {
 

@@ -4,7 +4,7 @@
 
 package com.ars.vmt.Services;
 
-import com.ars.vmt.DTO.ControllerDTO.LoginRequest;
+import com.ars.vmt.DTO.ControllerDTO.Login.LoginRequest;
 import com.ars.vmt.DTO.RepositoryDTO.LoginDTO;
 import com.ars.vmt.DTO.ServiceDTO.LoginServiceResult;
 import com.ars.vmt.Repositories.LoginDAO;

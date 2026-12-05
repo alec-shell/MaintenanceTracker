@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public class MaintenanceDAO {
@@ -110,7 +111,7 @@ public class MaintenanceDAO {
      * @return ArrayList<MaintenanceDTO>
      * @throws SQLException
      */
-    public ArrayList<MaintenanceDTO> getMaintRcdByDate(String date) throws SQLException {
+    public List<MaintenanceDTO> getMaintRcdByDate(String date) throws SQLException {
         logger.debug("MaintenanceDAO.getMaintRcdByDate: Date = {}", date);
 
         String sqlQuery = "SELECT * FROM MAINT_MAINTENANCE WHERE " + MAINT_DATE + " = ?";
@@ -120,7 +121,7 @@ public class MaintenanceDAO {
             prepStmt.setDate(1, Date.valueOf(date));
 
             try (ResultSet rs = prepStmt.executeQuery()) {
-                ArrayList<MaintenanceDTO> maintDTOs = new ArrayList<>();
+                List<MaintenanceDTO> maintDTOs = new ArrayList<>();
 
                 while (rs.next()) {
 
@@ -141,7 +142,7 @@ public class MaintenanceDAO {
      * @return ArrayList<MaintenanceDTO>
      * @throws SQLException
      */
-    public ArrayList<MaintenanceDTO> getMaintRcdsByVehId(long vehId) throws SQLException {
+    public List<MaintenanceDTO> getMaintRcdsByVehId(long vehId) throws SQLException {
         logger.debug("MaintenanceDAO.getMaintRcdByVehId: ID = {}", vehId);
 
         String sqlQuery = "SELECT * FROM MAINT_MAINTENANCE WHERE " + VEH_ID + " = ?";
@@ -151,7 +152,7 @@ public class MaintenanceDAO {
             prepStmt.setLong(1, vehId);
 
             try (ResultSet rs = prepStmt.executeQuery()) {
-                ArrayList<MaintenanceDTO> maintDTOs = new ArrayList<>();
+                List<MaintenanceDTO> maintDTOs = new ArrayList<>();
 
                 while (rs.next()) {
 
@@ -172,10 +173,10 @@ public class MaintenanceDAO {
      * @return ArrayList<MaintenanceDTO>
      * @throws SQLException
      */
-    public ArrayList<MaintenanceDTO> getMaintRcdsByAllVehId(ArrayList<Long> vehIdList) throws SQLException {
+    public List<MaintenanceDTO> getMaintRcdsByAllVehId(ArrayList<Long> vehIdList) throws SQLException {
         logger.debug("MaintenanceDAO.getMaintRcdByAllVehId: IDs = {}", vehIdList);
 
-        ArrayList<MaintenanceDTO> maintDTOs = new ArrayList<>();
+        List<MaintenanceDTO> maintDTOs = new ArrayList<>();
 
         if (vehIdList == null || vehIdList.isEmpty()) {
             return maintDTOs;

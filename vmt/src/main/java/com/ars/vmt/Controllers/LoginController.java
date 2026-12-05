@@ -4,8 +4,8 @@
 
 package com.ars.vmt.Controllers;
 
-import com.ars.vmt.DTO.ControllerDTO.LoginRequest;
-import com.ars.vmt.DTO.ControllerDTO.LoginResponse;
+import com.ars.vmt.DTO.ControllerDTO.Login.LoginRequest;
+import com.ars.vmt.DTO.ControllerDTO.Login.LoginResponse;
 import com.ars.vmt.DTO.ServiceDTO.LoginServiceResult;
 import com.ars.vmt.Services.LoginService;
 import jakarta.validation.Valid;
@@ -28,7 +28,11 @@ public class LoginController {
         this.loginService = loginService;
     }
 
-
+    /**
+     * POST method for the LoginController
+     * @param loginRequest LoginRequest
+     * @return ResponseEntity<LoginResponse>
+     */
     @PostMapping
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
         logger.debug("LoginController.login");

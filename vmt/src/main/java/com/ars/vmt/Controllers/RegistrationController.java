@@ -4,8 +4,8 @@
 
 package com.ars.vmt.Controllers;
 
-import com.ars.vmt.DTO.ControllerDTO.RegistrationRequest;
-import com.ars.vmt.DTO.ControllerDTO.RegistrationResponse;
+import com.ars.vmt.DTO.ControllerDTO.Registration.RegistrationRequest;
+import com.ars.vmt.DTO.ControllerDTO.Registration.RegistrationResponse;
 import com.ars.vmt.DTO.ServiceDTO.RegistrationServiceResult;
 import com.ars.vmt.Services.CookieService;
 import com.ars.vmt.Services.RegistrationService;
@@ -29,7 +29,7 @@ public class RegistrationController {
     }
 
     /**
-     * Post method for the RegistrationController.
+     * POST method for the RegistrationController.
      * @param regReq RegistrationRequest
      * @return ResponseEntity<RegistrationResponse>
      */

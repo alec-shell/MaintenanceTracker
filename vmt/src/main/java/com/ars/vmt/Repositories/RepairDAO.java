@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public class RepairDAO {
@@ -110,7 +111,7 @@ public class RepairDAO {
      * @return ArrayList<RepairDTO>
      * @throws SQLException
      */
-    public ArrayList<RepairDTO> getRepRcdByDate(String date) throws SQLException {
+    public List<RepairDTO> getRepRcdByDate(String date) throws SQLException {
         logger.debug("RepairDAO.getRepRcdByDt: Date = {}",  date);
 
         String sqlQuery = "SELECT * FROM REP_REPAIRS WHERE " + DATE + " = ?";
@@ -120,7 +121,7 @@ public class RepairDAO {
             prepStmt.setDate(1, Date.valueOf(date));
 
             try (ResultSet rs = prepStmt.executeQuery()) {
-                ArrayList<RepairDTO> repairDTOs = new ArrayList<>();
+                List<RepairDTO> repairDTOs = new ArrayList<>();
 
                 while (rs.next()) {
 
@@ -141,7 +142,7 @@ public class RepairDAO {
      * @return ArrayList<RepairDTO>
      * @throws SQLException
      */
-    public ArrayList<RepairDTO> getRepRcdsByVehId(long vehId) throws SQLException {
+    public List<RepairDTO> getRepRcdsByVehId(long vehId) throws SQLException {
         logger.debug("RepairDAO.getRepRcdsByVehId: ID = {}",  vehId);
 
         String sqlQuery = "SELECT * FROM REP_REPAIRS WHERE " + VEH_ID + " = ?";
@@ -151,7 +152,7 @@ public class RepairDAO {
             prepStmt.setLong(1, vehId);
 
             try (ResultSet rs = prepStmt.executeQuery()) {
-                ArrayList<RepairDTO> repairDTOs = new ArrayList<>();
+                List<RepairDTO> repairDTOs = new ArrayList<>();
 
                 while (rs.next()) {
                     repairDTOs.add(buildRepairDTO(rs));
@@ -171,10 +172,10 @@ public class RepairDAO {
      * @return ArrayList<RepairDTO>
      * @throws SQLException
      */
-    public ArrayList<RepairDTO> getRepRcdsByAllVehId(ArrayList<Long> vehIdList) throws SQLException {
+    public List<RepairDTO> getRepRcdsByAllVehId(ArrayList<Long> vehIdList) throws SQLException {
         logger.debug("RepairDAO.getRepRcdsByAllVehId: IDs = {}",  vehIdList);
 
-        ArrayList<RepairDTO> repairDTOs = new ArrayList<>();
+        List<RepairDTO> repairDTOs = new ArrayList<>();
 
         if (vehIdList == null || vehIdList.isEmpty()) {
             return repairDTOs;

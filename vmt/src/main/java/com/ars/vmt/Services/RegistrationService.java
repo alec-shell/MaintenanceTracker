@@ -4,7 +4,7 @@
 
 package com.ars.vmt.Services;
 
-import com.ars.vmt.DTO.ControllerDTO.RegistrationRequest;
+import com.ars.vmt.DTO.ControllerDTO.Registration.RegistrationRequest;
 import com.ars.vmt.DTO.RepositoryDTO.SessionDTO;
 import com.ars.vmt.DTO.RepositoryDTO.UserDTO;
 import com.ars.vmt.DTO.ServiceDTO.RegistrationServiceResult;

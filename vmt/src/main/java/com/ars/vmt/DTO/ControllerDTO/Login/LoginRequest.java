@@ -2,7 +2,7 @@
  * 12/04/2026 Class created.
  */
 
-package com.ars.vmt.DTO.ControllerDTO;
+package com.ars.vmt.DTO.ControllerDTO.Login;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

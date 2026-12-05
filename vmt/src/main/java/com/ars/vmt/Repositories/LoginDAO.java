@@ -1,3 +1,7 @@
+/**
+ * 12/04/2026   Class created
+ */
+
 package com.ars.vmt.Repositories;
 
 import com.ars.vmt.DTO.RepositoryDTO.LoginDTO;

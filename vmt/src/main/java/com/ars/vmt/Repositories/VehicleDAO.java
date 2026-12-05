@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.List;
 
 @Repository
 public class VehicleDAO {
@@ -111,14 +112,15 @@ public class VehicleDAO {
      * @return VehicleDTO or NULL
      * @throws SQLException
      */
-    public VehicleDTO getVehicleByVin(String vin) throws SQLException {
+    public VehicleDTO getVehicleByVin(String vin, long userId) throws SQLException {
         logger.debug("VehicleDAO.getVehicleByVin: VIN = {}",  vin);
 
-        String sqlQuery = "SELECT * FROM VEH_VEHICLES WHERE " + VIN + " = ?";
+        String sqlQuery = "SELECT * FROM VEH_VEHICLES WHERE " + VIN + " = ? AND " + USER_ID + " = ?";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement prepStmt = conn.prepareStatement(sqlQuery)) {
             prepStmt.setString(1, vin);
+            prepStmt.setLong(2, userId);
 
             try (ResultSet rs = prepStmt.executeQuery()) {
                 if (rs.next()) {
@@ -140,7 +142,7 @@ public class VehicleDAO {
      * @return ArrayList<VehicleDTO>
      * @throws SQLException
      */
-    public ArrayList<VehicleDTO> getVehiclesByUserId(long userId) throws SQLException {
+    public List<VehicleDTO> getVehiclesByUserId(long userId) throws SQLException {
         logger.debug("VehicleDAO.getVehiclesByUserId: UserId = {}",  userId);
 
         String sqlQuery = "SELECT * FROM VEH_VEHICLES WHERE " + USER_ID + " = ?";
@@ -149,7 +151,7 @@ public class VehicleDAO {
             prepStmt.setLong(1, userId);
 
             try (ResultSet rs = prepStmt.executeQuery()) {
-                ArrayList<VehicleDTO> vehDTOs = new ArrayList<>();
+                List<VehicleDTO> vehDTOs = new ArrayList<>();
 
                 while (rs.next()) {
                     vehDTOs.add(buildVehicleDTO(rs));

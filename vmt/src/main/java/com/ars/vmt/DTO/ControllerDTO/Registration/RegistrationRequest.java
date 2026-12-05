@@ -2,7 +2,7 @@
  * 11/28/2026   Class created.
  */
 
-package com.ars.vmt.DTO.ControllerDTO;
+package com.ars.vmt.DTO.ControllerDTO.Registration;
 
 import jakarta.validation.constraints.*;
 
